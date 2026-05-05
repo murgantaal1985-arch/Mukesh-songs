@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify Web Player</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fab fa-spotify"></i>
+                <span>Spotify</span>
+            </div>
+            
+            <nav class="nav-links">
+                <a href="#" class="active"><i class="fas fa-home"></i> <span>Home</span></a>
+                <a href="#"><i class="fas fa-search"></i> <span>Search</span></a>
+                <a href="#"><i class="fas fa-book"></i> <span>Your Library</span></a>
+            </nav>
+
+            <div class="library-section">
+                <div class="library-header">
+                    <button><i class="fas fa-plus"></i> Create Playlist</button>
+                    <button><i class="fas fa-heart"></i> Liked Songs</button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-nav">
+                <div class="nav-buttons">
+                    <button class="nav-btn"><i class="fas fa-chevron-left"></i></button>
+                    <button class="nav-btn"><i class="fas fa-chevron-right"></i></button>
+                </div>
+                <div class="user-menu">
+                    <button class="explore-btn">Explore Premium</button>
+                    <button class="install-btn"><i class="fas fa-download"></i> Install App</button>
+                    <div class="profile-icon"><i class="fas fa-user"></i></div>
+                </div>
+            </header>
+
+            <div class="content-scroll">
+                <h2>Good afternoon</h2>
+                
+                <div class="song-grid" id="song-grid">
+                    <!-- Song Cards will be injected by JS -->
+                </div>
+                
+                <h2>Made for You</h2>
+                <div class="playlist-grid">
+                    <!-- Just some dummy decorative cards for the premium look -->
+                    <div class="playlist-card">
+                        <img src="https://images.unsplash.com/photo-1493225457124-a1a2a5956093?w=300&h=300&fit=crop" alt="Mix 1">
+                        <h4>Daily Mix 1</h4>
+                        <p>A mix of your favorite tracks</p>
+                    </div>
+                    <div class="playlist-card">
+                        <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=300&h=300&fit=crop" alt="Mix 2">
+                        <h4>Discover Weekly</h4>
+                        <p>New music, handpicked for you</p>
+                    </div>
+                    <div class="playlist-card">
+                        <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=300&h=300&fit=crop" alt="Mix 3">
+                        <h4>Release Radar</h4>
+                        <p>Catch up on the latest releases</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Player Bar -->
+    <footer class="player-bar">
+        <div class="now-playing">
+            <img src="" alt="Album Art" id="now-playing-img" style="display: none;">
+            <div class="track-info">
+                <div class="track-name" id="now-playing-title">Select a track</div>
+                <div class="artist-name" id="now-playing-artist"></div>
+            </div>
+            <i class="fas fa-heart track-like" id="like-btn" style="display: none;"></i>
+        </div>
+
+        <div class="player-controls">
+            <div class="control-buttons">
+                <button class="control-btn"><i class="fas fa-random"></i></button>
+                <button class="control-btn" id="prev-btn"><i class="fas fa-step-backward"></i></button>
+                <button class="play-btn" id="play-pause-btn"><i class="fas fa-play" id="play-icon"></i></button>
+                <button class="control-btn" id="next-btn"><i class="fas fa-step-forward"></i></button>
+                <button class="control-btn"><i class="fas fa-redo-alt"></i></button>
+            </div>
+            <div class="progress-container">
+                <span class="time" id="current-time">0:00</span>
+                <div class="progress-bar-bg" id="progress-bar-bg">
+                    <div class="progress-bar-fill" id="progress-bar-fill"></div>
+                </div>
+                <span class="time" id="total-time">0:00</span>
+            </div>
+        </div>
+
+        <div class="volume-controls">
+            <i class="fas fa-microphone"></i>
+            <i class="fas fa-list"></i>
+            <i class="fas fa-desktop"></i>
+            <i class="fas fa-volume-up" id="volume-icon"></i>
+            <div class="volume-bar-bg" id="volume-bar-bg">
+                <div class="volume-bar-fill" id="volume-bar-fill"></div>
+            </div>
+        </div>
+    </footer>
+
+    <audio id="audio-element"></audio>
+    <script src="script.js"></script>
+</body>
+</html>
